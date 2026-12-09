@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{home::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title></title>
+</head>
+<body>
+	<section>
+
+		<div class="row">
+			<div class="col-md-8 offset-md-2">
+
+				<div class="card">
+					<div class="card-body">
+						<h4 style="text-align: center;">Employee Registration Form</h4>
+						<hr>
+
+						<form th:action="@{/save-employee}" method="post">
+							<div class="row">
+								<div class="col-md-3 mt-2">
+									<label for="empName" class="form-label">Employee Name</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="text" class="form-control" name="empName"
+										id="empName" required="required">
+								</div>
+
+
+								<div class="col-md-3 mt-2">
+									<label for="email" class="form-label">Email</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="email" class="form-control" name="email"
+										id="email" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="gender" class="form-label">Gender</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="radio" class="form-check-input" name="gender"
+										id="gender" value="Male"> Male <input type="radio"
+										class="form-check-input ms-4" name="gender" id="gender"
+										value="Female"> Female
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="dob" class="form-label">Date of Birth</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="date" class="form-control" name="dob" id="dob"
+										required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="doj" class="form-label">Date of Join</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="date" class="form-control" name="doj" id="doj"
+										required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="mobile" class="form-label">Mobile Number</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="number" class="form-control" name="mobile"
+										id="mobile" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="aadhaarNumb" class="form-label">Aadhaar
+										Number </label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="number" class="form-control" name="aadhaarNumb"
+										id="aadhaarNumb" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="accountNumber" class="form-label">Account
+										Number </label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="number" class="form-control" name="accountNumber"
+										id="accountNumber" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="pfNumber" class="form-label">PF Number </label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="text" class="form-control" name="pfNumber"
+										id="pfNumber" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="salary" class="form-label">Salary</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="number" class="form-control" name="salary"
+										id="salary" required="required">
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="Designation" class="form-label">Designation</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<select class="form-select" name="Designation" id="Designation">
+										<option selected="selected">Select Designation</option>
+										<option value="admin">Admin</option>
+										<option value="manager">Manager</option>
+										<option value="accountant">Accountant</option>
+										<option value="it">IT</option>
+									</select>
+								</div>
+
+								<div class="col-md-3 mt-2">
+									<label for="address" class="form-label">Current Address</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<input type="text" class="form-control" name="address"
+										id="address" required="required">
+								</div>
+
+                                <div class="col-md-3 mt-2">
+									<label for="role" class="form-label">Role</label>
+								</div>
+								<div class="col-md-9 mt-2">
+									<select class="form-select" name="role" id="role">
+									<option value="ADMIN">Admin</option>
+									<option value="USER">User</option>
+									<option value="MANAGER">Manager</option>
+									</select>
+								</div>
+
+
+								<div class="col-md-3 mt-2">
+									<label for="active" class="form-check-label">Active</label>
+								</div>
+								<div class="col-md-9 mt-2 form-check form-switch form-switch">
+									<input style="font-size: 25px" type="checkbox"
+										class="form-check-input ms-1" name="active" id="active"
+										checked>
+								</div>
+
+								<div class="container text-center mt-3">
+									<input type="submit" value="Submit" class="btn btn-success">
+								</div>
+
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

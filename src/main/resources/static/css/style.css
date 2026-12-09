@@ -1,0 +1,31 @@
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+.btn-btn-group a {
+    color: #ffffff;          /* Makes text white */
+    text-decoration: none;   /* Removes the default underline */
+    margin-right: 15px;      /* Adds space between items */
+    display: inline-flex;    /* Aligns icon and text perfectly */
+    align-items: center;
+}
+
+/* Targets the font-awesome icons inside those links */
+.btn-btn-group a i {
+    color: #ffffff;          /* Makes icon white */
+    margin-right: 8px;       /* Adds space between icon and text */
+}
+
+/* Forces both the text and the Font Awesome icons to be black */
+.dropdown-menu .dropdown-item, 
+.dropdown-menu .dropdown-item i {
+  color: #000000 !important;
+}
+
+/* Optional: Ensures they stay black and readable when you hover over them */
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:hover i {
+  color: #000000 !important;
+  background-color: #e9ecef; /* Light gray background on hover */
+}

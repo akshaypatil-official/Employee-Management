@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{home::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+<link rel="icon" href="img/civil_deck_logo.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+	<section>
+
+		<div class="row">
+
+			<div class="col-6 col-sm-2 mt-2">
+				<div class="card" style="cursor: pointer;">
+					<div class="card-body">
+						<b>Manager [3]</b>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-6 col-sm-2 mt-2">
+				<div class="card" style="cursor: pointer;">
+					<div class="card-body">
+						<b>Engineers [9]</b>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-6 col-sm-2 mt-2">
+				<div class="card" style="cursor: pointer;">
+					<div class="card-body">
+						<b>Accountants [3]</b>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-6 col-sm-2 mt-2">
+				<div class="card" style="cursor: pointer;">
+					<div class="card-body">
+						<b>Development [1]</b>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-6 col-sm-2 mt-2">
+				<div class="card" style="cursor: pointer;">
+					<div class="card-body">
+						<b>Supervisor [20]</b>
+					</div>
+				</div>
+			</div>
+
+		</div>
+<!--End Above Status  -->
+
+		<div class="row mb-5">
+
+			<div class="col-md-8 mt-3">
+
+				<div class="card">
+					<div class="card-body">
+						<h5>Recent Activity</h5>
+						<hr>
+						<div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Employee</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th class="pe-3">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">JD</div>
+                                    <div>
+                                        <div class="fw-semibold">John Doe</div>
+                                        <small class="text-muted">Tech Support</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Aug 20, 2026</td>
+                            <td>09:00 AM</td>
+                            <td>05:00 PM</td>
+                            <td class="pe-3"><span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">On Time</span></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">AS</div>
+                                    <div>
+                                        <div class="fw-semibold">Alice Smith</div>
+                                        <small class="text-muted">Designer</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Aug 20, 2026</td>
+                            <td>09:45 AM</td>
+                            <td>05:30 PM</td>
+                            <td class="pe-3"><span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill">Late</span></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">MB</div>
+                                    <div>
+                                        <div class="fw-semibold">Michael Brown</div>
+                                        <small class="text-muted">Developer</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Aug 20, 2026</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td class="pe-3"><span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">Absent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="col-md-4 mt-3"> 
+    <div class="card shadow-sm"> 
+        <div class="card-body"> 
+            <h5 class="card-title text-muted">Upcoming Birthdays</h5> 
+            <hr> 
+            
+            <div th:block th:if="${not #lists.isEmpty(birthdayEmployees)}">
+                <!-- Added "birthday-row" class -->
+                <div th:each="emp : ${birthdayEmployees}" class="birthday-row d-flex justify-content-between align-items-center w-100 mt-3 border-bottom pb-2"> 
+                    <div class="d-flex align-items-center">
+                        <img th:src="@{/img/account.png}" alt="profile" style="height: 35px; width: 35px; border-radius: 50%; margin-right: 10px;"> 
+                        <div>
+                            <b class="d-block mb-0" th:text="${emp.empName}">Employee Name</b>
+                            <small class="text-muted" th:text="${emp.email}">email@domain.com</small>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <!-- Added "cake-icon" class and default red color -->
+                        <i class="fa fa-birthday-cake cake-icon me-1" style="color:red;"></i> 
+                        <!-- Added "dob-text" class -->
+                        <span class="small d-block dob-text" th:text="${emp.dob}">28-09-1997</span> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-muted py-3" th:if="${#lists.isEmpty(birthdayEmployees)}">
+                No birthdays in the next 7 days.
+            </div>
+            
+        </div> 
+    </div> 
+</div>
+		</div>
+
+	</section>
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // 1. Get today's system day and month digits
+    const today = new Date();
+    const currentDay = String(today.getDate()).padStart(2, '0');
+    const currentMonth = String(today.getMonth() + 1).padStart(2, '0'); // January is 0!
+
+    // 2. Loop over every rendered birthday date text
+    document.querySelectorAll('.dob-text').forEach(spanElement => {
+        const dobText = spanElement.textContent.trim();
+        
+        // Pinpoint the parent container to find the matching icon sibling
+        const parentContainer = spanElement.closest('.text-end');
+        if (!parentContainer) return;
+        const cakeIcon = parentContainer.querySelector('.cake-icon');
+
+        if (dobText && dobText.includes('-')) {
+            const parts = dobText.split('-'); // e.g. ["1997", "09", "28"]
+            
+            // 3. Match against yyyy-MM-dd array indexes
+            // index 1 is Month, index 2 is Day
+            const isToday = (parts[1] === currentMonth && parts[2] === currentDay);
+
+            // 4. Transform color to green if it matches today's date
+            if (isToday && cakeIcon) {
+                cakeIcon.style.color = "green";
+            }
+        }
+    });
+});
+</script>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{home::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+
+		<div class="container-fluid px-4">
+			<div class="row g-4">
+
+				<!-- LEFT COLUMN: TIME ENTRY FORM -->
+				<div class="col-12 col-lg-5 col-xl-4">
+					<div class="card shadow-sm border-0">
+						<!-- Header synchronized with right-hand card color scheme -->
+						<div class="card-header bg-dark text-white py-3">
+							<h5 class="mb-0 fw-bold">
+								<i class="bi bi-clock-history me-2"></i>Time Entry
+							</h5>
+						</div>
+						<div class="card-body p-4">
+							<form action="/timesheets/save" method="post">
+								<!-- Date Selection -->
+								<div class="mb-3">
+									<label for="todayDate"
+										class="form-label fw-semibold text-secondary small text-uppercase tracking-wide">Date</label>
+									<input type="date" id="todayDate" name="recordDate"
+										class="form-control border-light-subtle shadow-sm"
+										onchange="logSelectedDate()" required />
+								</div>
+
+								<!-- Status Selection -->
+								<div class="mb-3">
+									<label for="statusSelect"
+										class="form-label fw-semibold text-secondary small text-uppercase tracking-wide">Status</label>
+									<select id="statusSelect" name="statusCode"
+										class="form-select border-light-subtle shadow-sm"
+										onchange="handleStatusChange()" required>
+										<option value="Present">Present</option>
+										<option value="HalfDay">Half Day</option>
+										<option value="Absent">Absent</option>
+										<option value="Holiday">Holiday</option>
+										<option value="Sunday">Sunday</option>
+									</select>
+								</div>
+								
+								<!-- Morning / Day Shift Section -->
+								<div id="morningTimeGroup" class="row g-3 mb-3">
+									<div class="col-6">
+										<label for="timeIn"
+											class="form-label fw-semibold text-secondary small text-uppercase tracking-wide">In
+											Time</label>
+										<div class="input-group shadow-sm rounded">
+											<input type="time" id="timeIn" name="checkInTime"
+												class="form-control bg-light border-light-subtle" readonly>
+											<!-- Removed onclick attribute -->
+											<button type="button" id="timeInBtn"
+												class="btn btn-success text-white fw-bold px-3">In</button>
+										</div>
+									</div>
+									<div class="col-6">
+										<label for="timeOut"
+											class="form-label fw-semibold text-secondary small text-uppercase tracking-wide">Out
+											Time</label>
+										<div class="input-group shadow-sm rounded">
+											<input type="time" id="timeOut" name="checkOutTime"
+												class="form-control bg-light border-light-subtle" readonly>
+											<!-- Removed onclick attribute -->
+											<button type="button" id="timeOutBtn"
+												class="btn btn-danger text-white fw-bold px-3">Out</button>
+										</div>
+									</div>
+								</div>
+
+								<!-- Work Description -->
+								<div class="mb-4">
+									<label for="Description"
+										class="form-label fw-semibold text-secondary small text-uppercase tracking-wide">Work
+										Description</label>
+									<div class="input-group shadow-sm rounded">
+										<input type="text" id="Description" name="description"
+											class="form-control border-light-subtle"
+											placeholder="Enter session comments...">
+									</div>
+								</div>
+
+								<!-- Unified Primary Dark Button Action -->
+								<button type="submit"
+									class="btn btn-dark w-100 py-2.5 fw-bold shadow-sm rounded-3">
+									<i class="bi bi-cloud-arrow-up-fill me-2"></i>Submit Attendance
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card Body with Table -->
+				<div class="col-12 col-lg-7 col-xl-8">
+					<div class="card shadow-sm border-0">
+						<!-- Card Header with Profile Tab Info -->
+						<div
+							class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+							<div class="d-flex align-items-center">
+								<i class="bi bi-person-lines-fill me-2"></i>
+								<h5 class="mb-0 fw-bold">Personal Attendance History</h5>
+							</div>
+							<span class="badge bg-light text-dark fw-semibold">ID:
+								#EMP-074</span>
+						</div>
+
+						<!-- Employee Summary Header Strip -->
+						<div class="card-body bg-light border-bottom p-3">
+							<div
+								class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+								<div class="d-flex align-items-center">
+									<div
+										class="avatar-md bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+										style="width: 48px; height: 48px; font-size: 18px; font-weight: 600;">XYZ</div>
+									<div>
+										<h6 class="fw-bold mb-0">XYZ Employee</h6>
+										<small class="text-muted">Operations Department &bull;
+											Full-Time</small>
+									</div>
+								</div>
+
+								<!-- Search and Selection Dropdown Controls -->
+								<div class="d-flex gap-2">
+									<!-- Search Input Added Field -->
+									<input type="text" id="attendanceSearch"
+										class="form-control form-control-sm border-0 shadow-sm bg-white"
+										placeholder="Search by date or status..."
+										style="width: 200px;"> <select
+										class="form-select form-select-sm border-0 shadow-sm bg-white">
+										<option selected>Current Month (Aug 2026)</option>
+										<option>July 2026</option>
+										<option>June 2026</option>
+									</select>
+								</div>
+							</div>
+						</div>
+
+						<!-- Employee Statistical Analytics Grid -->
+						<div class="row g-0 text-center border-bottom small">
+							<div class="col py-2.5 border-end">
+								<span
+									class="text-muted d-block font-size-11 fw-semibold text-uppercase">Present
+									Days</span> <strong class="text-success h5 mb-0">18 <small
+									class="text-muted font-size-12">/ 20</small></strong>
+							</div>
+							<div class="col py-2.5 border-end">
+								<span
+									class="text-muted d-block font-size-11 fw-semibold text-uppercase">Late
+									Arrivals</span> <strong class="text-warning h5 mb-0">2</strong>
+							</div>
+							<div class="col py-2.5 border-end">
+								<span
+									class="text-muted d-block font-size-11 fw-semibold text-uppercase">Absences</span>
+								<strong class="text-danger h5 mb-0">0</strong>
+							</div>
+							<div class="col py-2.5">
+								<span
+									class="text-muted d-block font-size-11 fw-semibold text-uppercase">Avg
+									Hours/Day</span> <strong class="text-primary h5 mb-0">8.2h</strong>
+							</div>
+						</div>
+
+						<!-- Detailed Individual Records List -->
+						<div class="card-body p-0">
+							<div class="table-responsive">
+								<table
+									class="table table-hover align-middle mb-0 small text-nowrap">
+									<thead class="table-light text-uppercase font-size-11">
+										<tr>
+											<th class="ps-3">Date</th>
+											<th>Schedule Shift</th>
+											<th>Check In</th>
+											<th>Check Out</th>
+											<th>Total Time</th>
+											<th>Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<!-- Added id="attendanceTableBody" to target rows via JavaScript -->
+									<tbody id="attendanceTableBody">
+										<!-- Day 1 -->
+										<tr>
+											<td class="ps-3 fw-semibold">Aug 20, 2026 <span
+												class="text-muted font-weight-normal">(Today)</span></td>
+											<td>09:00 AM - 05:00 PM</td>
+											<td>09:15 AM</td>
+											<td>--</td>
+											<td><span class="text-primary fw-semibold"><i
+													class="bi bi-play-circle-fill me-1"></i>Active</span></td>
+											<td><span
+												class="badge bg-warning-subtle text-warning rounded-pill px-2">Late</span></td>
+											<td></td>
+										</tr>
+										<!-- Day 2 -->
+										<tr>
+											<td class="ps-3 fw-semibold">Aug 19, 2026</td>
+											<td>09:00 AM - 05:00 PM</td>
+											<td>08:54 AM</td>
+											<td>05:02 PM</td>
+											<td>8h 8m</td>
+											<td><span
+												class="badge bg-success-subtle text-success rounded-pill px-2">On
+													Time</span></td>
+											<td></td>
+										</tr>
+										<!-- Day 3 -->
+										<tr>
+											<td class="ps-3 fw-semibold">Aug 18, 2026</td>
+											<td>09:00 AM - 05:00 PM</td>
+											<td>08:58 AM</td>
+											<td>05:15 PM</td>
+											<td>8h 17m</td>
+											<td><span
+												class="badge bg-success-subtle text-success rounded-pill px-2">On
+													Time</span></td>
+											<td></td>
+										</tr>
+										<!-- Day 4 -->
+										<tr>
+											<td class="ps-3 fw-semibold">Aug 17, 2026</td>
+											<td>09:00 AM - 05:00 PM</td>
+											<td>09:01 AM</td>
+											<td>05:00 PM</td>
+											<td>7h 59m</td>
+											<td><span
+												class="badge bg-success-subtle text-success rounded-pill px-2">On
+													Time</span></td>
+											<td></td>
+										</tr>
+										<!-- Day 5 -->
+										<tr>
+											<td class="ps-3 fw-semibold">Aug 14, 2026</td>
+											<td>09:00 AM - 05:00 PM</td>
+											<td>09:22 AM</td>
+											<td>05:05 PM</td>
+											<td>7h 43m</td>
+											<td><span
+												class="badge bg-warning-subtle text-warning rounded-pill px-2">Late</span></td>
+											<td></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+
+						<!-- Footer With Report Generation Tools -->
+						<div
+							class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+							<button type="button"
+								class="btn btn-sm btn-outline-dark fw-semibold">
+								<i class="bi bi-download me-1"></i> Download Excel Report
+							</button>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>

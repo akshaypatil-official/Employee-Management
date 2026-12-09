@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{home::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<h3 style="text-align: center;">All Employee</h3>
+		<hr>
+		<div style="display: flex; justify-content: flex-end; margin:15px 15px;">
+    <a th:href="@{/add-employee}" class="btn btn-primary">
+        + Add Employee
+    </a>
+</div>
+		<div class="container-fluid mt-3 table-responsive">
+			<table id="example" class="display table table-striped nowrap"
+				style="width: 100%">
+				<thead>
+					<tr>
+						<th>Sr. No</th>
+						<th>Employee Name</th>
+						<th>Email</th>
+						<th>Gender</th>
+						<th>Date of Birth</th>
+						<th>Joining Date</th>
+						<th>Mobile Number</th>
+						<th>Aadhaar Number</th>
+						<th>Designation</th>
+						<th>PF number</th>
+						<th>Salary</th>
+						<th>Address</th>
+						<th>Active</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="e : ${allEmployee}">
+						<td th:text="${e.userId}">1</td>
+						<td th:text="${e.empName}">Akshay patil</td>
+						<td th:text="${e.email}">akshay@gmail.com</td>
+						<td th:text="${e.gender}">male</td>
+						<td th:text="${e.dob}">28/09/1997</td>
+						<td th:text="${e.doj}">15/07/2025</td>
+						<td th:text="${e.mobile}">8454854586</td>
+						<td th:text="${e.aadhaarNumb}">124565874524</td>
+						<td th:text="${e.Designation}">Admin</td>
+						<td th:text="${e.pfNumber}">1245687458</td>
+						<td th:text="${e.salary}">25000</td>
+						<td th:text="${e.address}">thane wagle estate</td>
+						<td th:text="${e.active}">Yes</td>
+						<td><a th:onclick="|editRecord('${e.userId}')|"
+							style="color: blue; cursor: pointer;"
+							class="fa fa-pencil-square-o ms-2"></a> 
+							<i
+							th:onclick="|deleteRecord('${e.userId}')|"
+							style="color: red; cursor: pointer;" class="fa fa-trash ms-2"></i>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
+	</section>
+</body>
+</html>
